@@ -27,7 +27,7 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm/50 ${
+      className={`bg-surface rounded-2xl border border-line shadow-sm/50 ${
         paddingStyles[padding]
       } ${
         asHoverable

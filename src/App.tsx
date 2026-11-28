@@ -120,7 +120,7 @@ export default function App() {
   if (status === 'onboarding' || !database) return <OnboardingScreen />;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans">
       <AppHeader
         activeTab={activeTab}
         onTabChange={setActiveTab}

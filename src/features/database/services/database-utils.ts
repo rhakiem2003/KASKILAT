@@ -27,6 +27,7 @@ function isValidTransaction(value: unknown): value is Transaction {
     value.id.length > 0 &&
     (value.type === 'in' || value.type === 'out') &&
     Number.isFinite(Number(value.amount)) &&
+    Number(value.amount) > 0 &&
     typeof value.transaction_date === 'string' &&
     value.transaction_date.length > 0 &&
     typeof value.payment_method === 'string' &&

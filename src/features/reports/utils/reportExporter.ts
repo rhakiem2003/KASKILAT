@@ -32,15 +32,20 @@ export function exportTransactionsToCSV(
     'Akurasi OCR (%)',
   ];
 
+  const csvText = (value: string) => {
+    const safe = /^\s*[=+\-@]/.test(value) ? `'${value}` : value;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
   const rows = transactions.map((t) => [
-    `"${t.id}"`,
-    `"${t.transaction_date}"`,
-    `"${t.type === 'in' ? 'Kas Masuk' : 'Kas Keluar'}"`,
+    csvText(t.id),
+    csvText(t.transaction_date),
+    csvText(t.type === 'in' ? 'Kas Masuk' : 'Kas Keluar'),
     t.amount,
-    `"${(t.merchant || '').replace(/"/g, '""')}"`,
-    `"${getCatName(t.category_id).replace(/"/g, '""')}"`,
-    `"${(t.payment_method || '').replace(/"/g, '""')}"`,
-    `"${(t.description || '').replace(/"/g, '""')}"`,
+    csvText(t.merchant || ''),
+    csvText(getCatName(t.category_id)),
+    csvText(t.payment_method || ''),
+    csvText(t.description || ''),
     t.ocr_confidence || 0,
   ]);
 

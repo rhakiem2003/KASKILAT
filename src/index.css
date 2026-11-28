@@ -6,8 +6,62 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cash-in: var(--cash-in);
+  --color-cash-in-soft: var(--cash-in-soft);
+  --color-cash-out: var(--cash-out);
+  --color-cash-out-soft: var(--cash-out-soft);
+  --color-action: var(--action);
+  --color-danger-action: var(--danger-action);
+  --color-ledger: var(--ledger);
+  --color-ledger-muted: var(--ledger-muted);
+  --color-ledger-in: var(--ledger-in);
+  --color-ledger-out: var(--ledger-out);
+}
+
 :root {
   color-scheme: light dark;
+  --canvas: #f3f7f4;
+  --surface: #ffffff;
+  --surface-raised: #f8fbf9;
+  --ink: #14231c;
+  --muted: #66776e;
+  --line: #dce6df;
+  --cash-in: #047857;
+  --cash-in-soft: #e8f5ef;
+  --cash-out: #b5474d;
+  --cash-out-soft: #fbeced;
+  --action: #047857;
+  --danger-action: #b5474d;
+  --ledger: #10231b;
+  --ledger-muted: #9fb6a9;
+  --ledger-in: #34d399;
+  --ledger-out: #fb7185;
+}
+
+.dark {
+  --canvas: #09120e;
+  --surface: #111d17;
+  --surface-raised: #16251d;
+  --ink: #ecf5ef;
+  --muted: #9fb0a6;
+  --line: #2a3b31;
+  --cash-in: #34d399;
+  --cash-in-soft: #0e2a20;
+  --cash-out: #fb7185;
+  --cash-out-soft: #2a171b;
+  --action: #047857;
+  --danger-action: #b5474d;
+  --ledger: #0a1711;
+  --ledger-muted: #8da398;
+  --ledger-in: #34d399;
+  --ledger-out: #fb7185;
 }
 
 /* Custom utilities for smooth mobile experience */

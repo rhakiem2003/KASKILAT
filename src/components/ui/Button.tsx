@@ -36,15 +36,15 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm shadow-emerald-600/20 focus-visible:ring-emerald-500',
+      'bg-action text-white hover:opacity-90 shadow-sm shadow-action/20 focus-visible:ring-action',
     secondary:
-      'bg-slate-900 text-white hover:bg-slate-800 shadow-sm focus-visible:ring-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white',
+      'bg-ink text-surface hover:opacity-90 shadow-sm focus-visible:ring-ink',
     danger:
-      'bg-rose-600 text-white hover:bg-rose-700 shadow-sm shadow-rose-600/20 focus-visible:ring-rose-500',
+      'bg-danger-action text-white hover:opacity-90 shadow-sm shadow-danger-action/20 focus-visible:ring-danger-action',
     outline:
-      'border border-slate-300 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 focus-visible:ring-slate-400',
+      'border border-line bg-transparent text-ink hover:bg-surface-raised focus-visible:ring-muted',
     ghost:
-      'bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:ring-slate-400',
+      'bg-transparent text-ink hover:bg-surface-raised focus-visible:ring-muted',
   };
 
   return (

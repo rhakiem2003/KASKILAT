@@ -25,25 +25,24 @@ export const BalanceSummaryCard: React.FC<BalanceSummaryCardProps> = ({
   return (
     <div className="w-full space-y-3">
       {/* Kartu Saldo Utama */}
-      <div className="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-5 sm:p-6 shadow-lg shadow-slate-900/10">
-        {/* Latar dekoratif minimalis */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-ledger text-white p-5 sm:p-6 shadow-lg shadow-ledger/20 border border-white/10">
+        <div className="absolute left-0 top-6 bottom-6 w-px bg-white/15" />
 
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative z-10 pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-slate-400 text-xs font-medium mb-1">
-              <Wallet className="w-4 h-4 text-emerald-400" />
+            <div className="flex items-center gap-2 text-ledger-muted text-xs font-medium mb-1">
+              <Wallet className="w-4 h-4 text-cash-in" />
               <span>{template === 'personal' ? 'Total Saldo' : 'Total Saldo Kas Usaha'}</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-white">
+            <h2 className="font-mono text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-white">
               {formatRupiah(summary.totalBalance)}
             </h2>
-            <div className="flex items-center gap-2 mt-2 text-xs text-slate-400">
-              <span className="flex items-center gap-1 text-emerald-400 font-medium">
+            <div className="flex items-center gap-2 mt-2 text-xs text-ledger-muted">
+              <span className="flex items-center gap-1 text-ledger-in font-medium">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Arus Kas Bulan Ini:
               </span>
-              <span className={`font-semibold tabular-nums ${netProfitMonth >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+              <span className={`font-mono font-semibold tabular-nums ${netProfitMonth >= 0 ? 'text-ledger-in' : 'text-ledger-out'}`}>
                 {netProfitMonth >= 0 ? '+' : ''}{formatRupiah(netProfitMonth)}
               </span>
             </div>
@@ -52,10 +51,16 @@ export const BalanceSummaryCard: React.FC<BalanceSummaryCardProps> = ({
           <button
             type="button"
             onClick={onScanClick}
-            className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/25 active:scale-[0.98] transition-all shrink-0 min-h-[48px]"
+            className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-action text-white font-bold text-sm shadow-md shadow-action/25 active:scale-[0.98] transition-all shrink-0 min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ledger"
           >
             <span>+ Catat Transaksi</span>
           </button>
+        </div>
+
+        <div className="relative z-10 pl-4 mt-5 flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-ledger-in/50" />
+          <span className="h-2 w-2 rounded-full bg-ledger-in" />
+          <span className="h-px flex-1 bg-ledger-out/50" />
         </div>
       </div>
 

@@ -28,11 +28,14 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
   const { url: photoUrl, isLoading: isPhotoLoading } = usePhotoUrl(transaction.photo_url);
 
   return (
-    <div
-      onClick={onClick}
-      className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer min-h-[64px]"
-    >
-      <div className="flex items-center gap-3 min-w-0">
+    <div className="group relative flex items-center justify-between p-3.5 sm:p-4 rounded-xl border border-line bg-surface hover:border-muted/50 transition-all cursor-pointer min-h-[64px]">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={`${transaction.merchant || transaction.description || 'Transaksi Tanpa Nama'}, ${isIncome ? 'kas masuk' : 'kas keluar'} ${formatRupiah(transaction.amount)}`}
+        className="absolute inset-0 z-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+      />
+      <div className="pointer-events-none relative z-10 flex items-center gap-3 min-w-0">
         {/* Indikator tipe & Icon Kategori */}
         <div
           className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
@@ -65,17 +68,17 @@ export const TransactionCard: React.FC<TransactionCardProps> = ({
       </div>
 
       {/* Bagian Kanan: Thumbnail foto struk & Nominal Rupiah */}
-      <div className="flex items-center gap-2.5 shrink-0 pl-2">
+      <div className="pointer-events-none relative z-10 flex items-center gap-2.5 shrink-0 pl-2">
         {transaction.photo_url && (
           <button
             type="button"
-            title={photoUrl ? 'Lihat foto struk' : 'Foto tersimpan di Google Drive — hubungkan untuk melihat'}
+            title={photoUrl ? 'Lihat foto struk' : 'Foto tersimpan di perangkat — hubungi dukungan jika tidak bisa dibuka'}
             onClick={(e) => {
               e.stopPropagation();
               if (photoUrl) onPhotoClick?.(photoUrl);
             }}
             disabled={!photoUrl}
-            className="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 flex items-center justify-center hover:opacity-80 transition-opacity disabled:cursor-default"
+            className="pointer-events-auto relative z-20 w-8 h-8 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 flex items-center justify-center hover:opacity-80 transition-opacity disabled:cursor-default"
           >
             {photoUrl ? (
               <img
